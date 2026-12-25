@@ -7,6 +7,10 @@
 
 Your potion, healthstone, mana gem or rune, the moment it fits. In combat too.
 
+> [!NOTE]
+> **Inspiration:** FullManaForever, which tells you when a mana potion fits. I wanted that for health too, with
+> healthstones, gems and runes, and light enough to forget it is there.
+
 ![Three moments: missing mana shows the mana potion and gem, missing health the healing potion and healthstone, and a potion on cooldown comes back in grey](docs/icons.svg)
 
 *Drawn, not a screenshot: in the game you see the items' own icons. The bars are your own unit frame's; Chugalug has none.*
