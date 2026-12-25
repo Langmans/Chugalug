@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: Chugalug
+## Notes: Your potion, healthstone, mana gem or rune, the moment it fits.
+## Author: Langmans
+## Version: @project-version@
+## SavedVariables: ChugalugDB
+## OptionalDeps: Ace3, LibStub, LibSharedMedia-3.0, ElvUI, EllesmereUI, BlizzMove, WoWUnit, _DebugLog
+## IconTexture: Interface\Icons\INV_Potion_54
+## X-License: MIT
+## X-Website: https://github.com/Langmans/Chugalug
+
+embeds.xml
+Libs\LibEditMode\embed.xml
+Locales\enUS.lua
+Core\Core.xml
+#@debug@
+Core\Dev.lua
+InGame\Tests.lua
+#@end-debug@
