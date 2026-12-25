@@ -30,6 +30,10 @@ Your potion, healthstone, mana gem or rune, the moment it fits. In combat too.
 - **The look and the place:** ElvUI's look when you have it, plain otherwise. Moved with ElvUI, EllesmereUI, BlizzMove or
   the game's Edit Mode.
 
+## Options
+
+![The options of Chugalug: Show an example; Icons; Show an icon when; Which one; Always below %; Health to spare for a rune; Show; Grey for the last seconds; What counts; Sound; Only in combat; Icon size; and more](docs/options.svg)
+
 ## What the game doesn't allow
 
 - **A click to drink:** which item an icon stands for may not change in combat, so it only shows. Drink from your bars.

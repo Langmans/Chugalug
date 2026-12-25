@@ -4,7 +4,6 @@ local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)
 
 L.GENERAL = "General"
-L.GENERAL_DESC = "Your potion, healthstone, mana gem or rune, the moment it fits."
 L.HELP_OPTIONS = "opens or closes the options"
 L.HELP_TEST = "shows an example, or no longer"
 L.TEST = "Show an example"
