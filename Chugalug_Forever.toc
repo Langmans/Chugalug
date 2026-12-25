@@ -6,6 +6,7 @@
 ## SavedVariables: ChugalugDB
 ## OptionalDeps: Ace3, LibStub, LibSharedMedia-3.0, ElvUI, EllesmereUI, BlizzMove, WoWUnit, _DebugLog
 ## IconTexture: Interface\Icons\INV_Potion_54
+## Category: Combat
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/Chugalug
 ## X-Recommended-Addons: Soakbar, Shuckster
