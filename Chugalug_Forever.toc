@@ -8,6 +8,7 @@
 ## IconTexture: Interface\Icons\INV_Potion_54
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/Chugalug
+## X-Recommended-Addons: Soakbar, Shuckster
 
 embeds.xml
 Libs\LibEditMode\embed.xml
