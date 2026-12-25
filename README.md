@@ -9,7 +9,7 @@ Your potion, healthstone, mana gem or rune, the moment it fits. In combat too.
 
 ![Three moments: missing mana shows the mana potion and gem, missing health the healing potion and healthstone, and a potion on cooldown comes back in grey](docs/icons.svg)
 
-*Drawn, not a screenshot: in the game you see the items' own icons.*
+*Drawn, not a screenshot: in the game you see the items' own icons. The bars are your own unit frame's; Chugalug has none.*
 
 - **Four places:** healing potion, healthstone, mana potion, and mana gem or rune. Potions share one cooldown and the rest
   another, so you can need both at once. Switch off what you don't want; a place you carry nothing for takes no room.
