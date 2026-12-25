@@ -11,6 +11,7 @@ local Addon = ns
 
 local SHOT_DELAY = 0.3 -- seconds for the game to draw what changed before the screenshot
 local SHOT_GAP = 2 -- seconds at least between two screenshots
+local FIGHT = 10 -- seconds into a fight for a screenshot of it
 local lastShot = -SHOT_GAP
 -- The kinds noticed in the moment being looked at, for one screenshot together.
 ---@type string[]
@@ -47,7 +48,7 @@ local function Flush()
     end
     local shots = Dev().shots
     for _, kind in ipairs(pending) do
-        shots[kind] = true
+        shots[kind] = date("%Y-%m-%d %H:%M:%S")
         print("|cff888888[" .. Addon.NAME .. " dev] " .. kind .. "|r")
         Addon.Log("dev", kind)
     end
@@ -64,6 +65,44 @@ end)
 
 hooksecurefunc(Addon, "ToggleTest", function()
     Notice("example")
+    Flush()
+end)
+
+local listener = {}
+LibStub("AceEvent-3.0"):Embed(listener)
+
+-- An icon that comes up in a fight: something you carry fits what you miss, or its cooldown ends.
+hooksecurefunc(Addon, "OnEnable", function()
+    for _, place in ipairs(Addon.PLACES) do
+        ---@param _ Frame
+        ---@param shown boolean
+        hooksecurefunc(Addon.slots[place.key].frame, "SetShown", function(_, shown)
+            if not shown or not InCombatLockdown() then return end
+            Notice("in a fight: " .. place.key)
+            Flush()
+        end)
+    end
+end)
+
+-- What you miss is hidden in a fight, so a moment well into one stands for it.
+listener:RegisterEvent("PLAYER_REGEN_DISABLED", function()
+    C_Timer.After(FIGHT, function()
+        if not InCombatLockdown() or not Addon.frame:IsShown() then return end
+        Notice("well into a fight")
+        Flush()
+    end)
+end)
+
+hooksecurefunc(Addon, "PlayReady", function()
+    Notice("ready again")
+    Flush()
+end)
+
+---@param _ Addon
+---@param on boolean
+hooksecurefunc(Addon, "SetEditing", function(_, on)
+    if not on then return end
+    Notice("moving frames")
     Flush()
 end)
 
