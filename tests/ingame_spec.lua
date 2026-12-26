@@ -49,4 +49,26 @@ describe("the in-game tests", function()
             end
         end)
     end
+
+    it("name everything the client does not know, not only the first", function()
+        local unit = FakeWoWUnit()
+        _G.WoWUnit = unit
+        NewClient({ dev = true }):login()
+        _G.Screenshot, _G.C_AddOns.GetAddOnMetadata, _G.UnitHealthPercent = nil, nil, nil
+        local iconOf = C_Item.GetItemIconByID
+        _G.C_Item.GetItemIconByID = function(id)
+            return id ~= 929 and id ~= 3827 and iconOf(id) or nil
+        end
+        local messages = {}
+        for _, test in ipairs(unit.groups[1].tests) do
+            local _, message = pcall(test.run)
+            messages[test.name] = tostring(message)
+        end
+        for _, name in ipairs({ "Screenshot", "C_AddOns.GetAddOnMetadata", "UnitHealthPercent" }) do
+            assert.is_truthy(messages.CallsExist:find(name, 1, true), name .. " is not in: " .. messages.CallsExist)
+        end
+        for _, id in ipairs({ "929", "3827" }) do
+            assert.is_truthy(messages.ItemsAreKnown:find(id, 1, true), id .. " is not in: " .. messages.ItemsAreKnown)
+        end
+    end)
 end)
