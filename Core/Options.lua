@@ -178,6 +178,7 @@ local function IconOptions()
         desc = L.SOUND_DESC,
         order = 1,
         width = "double",
+        dialogControl = "TakeYourPick-Sound",
         values = function()
             return Media("sound")
         end,
@@ -314,6 +315,7 @@ local function IconOptions()
                 name = L.FONT,
                 desc = L.FONT_DESC,
                 order = 2,
+                dialogControl = "TakeYourPick-Font",
                 values = function()
                     return Media("font")
                 end,
