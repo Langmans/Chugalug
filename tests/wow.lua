@@ -361,6 +361,7 @@ function NewClient(opts)
         return self.text
     end
     function Region:SetText(text)
+        if self.kind == "FontString" and not self.font then error("FontString:SetText(): Font not set", 2) end
         self.text = text
     end
     function Region:SetFont(path, size, flags)
@@ -376,8 +377,9 @@ function NewClient(opts)
     function Region:CreateTexture()
         return newRegion({ parent = self, kind = "Texture" })
     end
-    function Region:CreateFontString()
-        return newRegion({ parent = self, kind = "FontString" })
+    -- A template brings a font; without one the text needs SetFont before SetText.
+    function Region:CreateFontString(_, _, template)
+        return newRegion({ parent = self, kind = "FontString", font = template and { template } })
     end
     function Region:CreateAnimationGroup()
         return newRegion()

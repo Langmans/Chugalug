@@ -40,6 +40,13 @@ function Tests:ItemsAreKnown()
     end
 end
 
+function Tests:TextNeedsAFontFirst()
+    local text = CreateFrame("Frame"):CreateFontString(nil, "OVERLAY")
+    AreEqual(false, (pcall(text.SetText, text, "5")))
+    Addon:SetFont(text, 12)
+    AreEqual(true, (pcall(text.SetText, text, "5")))
+end
+
 function Tests:SavedDataIsLoaded()
     Exists(Addon.db)
     AreEqual(Addon.db.sv, _G[Addon.Global("DB")])

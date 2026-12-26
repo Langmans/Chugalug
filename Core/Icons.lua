@@ -207,9 +207,10 @@ local function LayoutSlot(slot)
         local layer = slot.layers[index] or MakeLayer(slot)
         slot.layers[index] = layer
         layer.icon:SetTexture(C_Item.GetItemIconByID(band.item.id))
+        -- The font first: a text without one refuses SetText.
+        Addon:SetFont(layer.count, profile.fontSize)
         layer.count:SetText(tostring(band.count))
         layer.count:SetShown(profile.count)
-        Addon:SetFont(layer.count, profile.fontSize)
         SetBand(layer.need, band.from, band.to)
         local price = Addon:PayableFrom(band.item)
         layer.costs = price ~= nil
