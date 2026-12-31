@@ -8,7 +8,7 @@ local L = Addon.L
 ---@type LibEditMode
 local LEM = LibStub("LibEditMode")
 
--- Between the character and the rings another addon of ours, Lightsworn's Combat Tracker, has below it.
+-- Between the character and the rings another addon of ours, Lightwork's Combat Tracker, has below it.
 local DEFAULT = { point = "CENTER", x = 0, y = -115 }
 
 -- The sliders, there and in the options: the profile's field, its text, and from where to where.
